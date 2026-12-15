@@ -1002,15 +1002,18 @@ ol+hr {
     outline-offset: -1px;
 }
 
+.post-list time,
+.post-list-arrow {
+    color: var(--color-muted);
+}
+
 .post-list time {
     display: block;
-    color: var(--color-muted);
     font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
 }
 
 .post-list-arrow {
-    color: var(--color-muted);
     font-size: 1.25rem;
     line-height: 1;
 }
