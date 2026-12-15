@@ -204,18 +204,11 @@ body {
 }
 
 .home-footer {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
     margin-top: 1.25rem;
 }
 
 .home-footer p {
     margin: 0;
-}
-
-.home-footer p:last-child {
-    margin-left: auto;
 }
 
 h1,
@@ -312,7 +305,7 @@ strong {
     grid-template-columns: 1fr max-content;
     gap: 1rem;
     align-items: baseline;
-    margin-top: 2.5rem;
+    margin-top: 3rem;
 }
 
 .section-heading h2 {
@@ -907,7 +900,7 @@ ol+hr {
 }
 
 .post-list {
-    margin-top: 1rem;
+    margin-top: 0.5rem;
     padding-left: 0;
     list-style: none;
 }
