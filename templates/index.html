@@ -29,7 +29,7 @@
             <li>
                 <a href="{{ page.permalink | safe }}" aria-labelledby="home-post-title-{{ loop.index }}">
                     <div>
-                        <span id="home-post-title-{{ loop.index }}">{{ page.title }}</span>
+                        <span id="home-post-title-{{ loop.index }}" class="post-list-title">{{ page.title }}</span>
                         <time datetime="{{ page.date }}">{{ page.date | date(format="%m.%d.%Y") }}</time>
                     </div>
                     <span class="post-list-arrow" aria-hidden="true">›</span>

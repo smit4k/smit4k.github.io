@@ -32,7 +32,8 @@
     color-scheme: dark;
     --color-bg: #000;
     --color-text: #d0d0d0;
-    --color-link: #7eb3f8;
+    --color-link: var(--color-text);
+    --color-link-underline: #666;
     --color-muted: #8f8f8f;
     --color-strong: #e0e0e0;
     --color-ascii-blossom: #ffa4cf;
@@ -47,7 +48,7 @@
     --color-button-bg: #111;
     --color-button-hover: #f0f0f0;
     --color-button-hover-border: #666;
-    --color-focus: #7eb3f8;
+    --color-focus: var(--color-meta);
     --color-copied: #b8f7c2;
     --color-copied-border: #4d7a52;
     --color-callout-border: #2f3d52;
@@ -77,7 +78,8 @@
         color-scheme: light;
         --color-bg: #fff;
         --color-text: #000;
-        --color-link: #1f6fba;
+        --color-link: #333;
+        --color-link-underline: #858585;
         --color-muted: #555;
         --color-strong: #000;
         --color-meta: #555;
@@ -91,7 +93,6 @@
         --color-button-bg: #fff;
         --color-button-hover: #000;
         --color-button-hover-border: #999;
-        --color-focus: #7eb3f8;
         --color-copied: #2f6f3a;
         --color-copied-border: #93c99a;
         --color-callout-border: #cad8eb;
@@ -238,15 +239,21 @@ p {
 
 a {
     color: var(--color-link);
-    text-decoration: none;
-    text-decoration-thickness: 0.06em;
-    text-underline-offset: 0.14em;
-    transition: color 140ms ease;
 }
 
-a:hover {
+a,
+.post-list-title {
     text-decoration: underline;
-    text-decoration-thickness: 0.08em;
+    text-decoration-color: var(--color-link-underline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+    transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+a:is(:hover, :focus-visible),
+.post-list a:is(:hover, :focus-visible) .post-list-title {
+    color: var(--color-strong);
+    text-decoration-color: var(--color-strong);
 }
 
 a:focus-visible {
@@ -455,9 +462,7 @@ strong {
     gap: 0.75rem;
 }
 
-.post-pagination a:hover,
-.post-pagination a:focus-visible {
-    color: var(--color-strong);
+.post-pagination a {
     text-decoration: none;
 }
 
@@ -643,7 +648,7 @@ strong {
     padding: 0.4rem 0.35rem;
     color: var(--color-muted);
     border-radius: 0.375rem;
-    transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+    transition: color 180ms ease, text-decoration-color 180ms ease, background 160ms ease, transform 160ms ease;
 }
 
 .reading-toc__level-3 a {
@@ -901,7 +906,8 @@ ol+hr {
     align-items: center;
     padding: 0.55rem var(--home-writing-inset);
     border-radius: 0.375rem;
-    transition: background-color 140ms ease, color 140ms ease;
+    text-decoration: none;
+    transition: background-color 140ms ease, color 180ms ease;
 }
 
 .post-list a:hover,
@@ -912,7 +918,6 @@ ol+hr {
 }
 
 .post-list a:focus-visible {
-    outline-color: var(--color-link);
     outline-offset: -1px;
 }
 
@@ -927,19 +932,6 @@ ol+hr {
     color: var(--color-muted);
     font-size: 1.25rem;
     line-height: 1;
-}
-
-.post-year-group a {
-    transition:
-        color 140ms ease,
-        opacity 140ms ease;
-}
-
-.post-year-group a:hover,
-.breadcrumbs a:hover,
-.all-posts-header a:hover,
-.section-heading a:hover {
-    color: var(--color-strong);
 }
 
 @media (max-width: 36rem) {
