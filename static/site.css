@@ -165,6 +165,12 @@ body {
     font-weight: 600;
 }
 
+.home-flower {
+    font-size: 1.75rem;
+    line-height: 1;
+    filter: grayscale(1);
+}
+
 .home-ascii {
     margin: 0;
     padding: 0;
