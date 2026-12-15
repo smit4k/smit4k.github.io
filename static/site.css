@@ -481,6 +481,10 @@ strong {
     opacity: 0.45;
 }
 
+.container-writing a {
+    text-decoration: none;
+}
+
 .all-posts-header {
     text-align: left;
 }
