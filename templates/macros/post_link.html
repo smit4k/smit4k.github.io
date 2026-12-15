@@ -1,0 +1,9 @@
+{% macro render(page) %}
+    <a href="{{ page.permalink | safe }}" aria-label="{{ page.title }}">
+        <div>
+            <span>{{ page.title }}</span>
+            <time datetime="{{ page.date }}">{{ page.date | date(format="%m.%d.%Y") }}</time>
+        </div>
+        <span class="post-list-arrow" aria-hidden="true">›</span>
+    </a>
+{% endmacro render %}
