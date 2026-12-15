@@ -1,4 +1,6 @@
 {% extends "base.html" %} {% import "macros/breadcrumbs.html" as breadcrumbs %}
+{% import "macros/post_link.html" as post_link %}
+{% block container_class %} container-writing{% endblock container_class %}
 {% block content %} {{ breadcrumbs::render(current_label=section.title | lower,
 current_url=section.permalink) }}
 
@@ -15,15 +17,10 @@ current_url=section.permalink) }}
 <ul class="all-post-list">
     {% for year, posts in posts_by_year %}
     <li class="post-year-group">
-        <h3>{{ year }}</h3>
-        <ul>
+        <h2>{{ year }}</h2>
+        <ul class="post-list">
             {% for page in posts %}
-            <li>
-                <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
-                <time datetime="{{ page.date }}"
-                    >{{ page.date | date(format="%m.%d.%Y") }}</time
-                >
-            </li>
+            <li>{{ post_link::render(page=page) }}</li>
             {% endfor %}
         </ul>
     </li>

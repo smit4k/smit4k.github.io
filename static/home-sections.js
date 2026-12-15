@@ -27,6 +27,22 @@ if (writingTab) {
     writingTab.addEventListener("click", () => selectSection(false));
     nowTab.addEventListener("click", () => selectSection(true));
 
+    const writingToggle = document.querySelector("#home-writing-toggle");
+    if (writingToggle) {
+        const morePosts = document.querySelector("#home-more-posts");
+        writingToggle.addEventListener("click", () => {
+            const expanded = morePosts.hasAttribute("inert");
+            morePosts.toggleAttribute("inert", !expanded);
+            morePosts.setAttribute("aria-hidden", String(!expanded));
+            writingToggle.setAttribute("aria-expanded", String(expanded));
+            writingToggle.textContent = expanded ? "show less" : "view all";
+        });
+
+        morePosts.hidden = false;
+        document.querySelector("#home-writing-archive").hidden = true;
+        writingToggle.hidden = false;
+    }
+
     const nowHelp = document.querySelector("#home-now-help");
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") nowHelp.classList.add("dismissed");

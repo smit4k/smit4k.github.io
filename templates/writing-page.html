@@ -35,6 +35,7 @@
 </header>
 <hr class="post-divider" />
 <div class="post-body">
+{% if config.extra.sidebar_toc | default(value=false) %}
 {% set toc_links = reading_toc::links(headings=page.toc) %}
 {% if toc_links | trim %}
 <aside class="reading-toc-slot">
@@ -46,6 +47,7 @@
     </nav>
 </aside>
 <script type="module" src="{{ get_url(path='reading-toc.js', cachebust=true) }}"></script>
+{% endif %}
 {% endif %}
 <article class="post-content">
 {{ admonitions::render(content=page.content) }}

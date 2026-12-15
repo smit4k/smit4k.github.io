@@ -1,7 +1,7 @@
 // Run with: node tests/reading-toc.cjs
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
-const { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require("node:fs");
+const { appendFileSync, cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require("node:fs");
 const { tmpdir } = require("node:os");
 const { join } = require("node:path");
 const { runInNewContext } = require("node:vm");
@@ -137,7 +137,12 @@ date = 2026-10-24
 ## Café
 `);
     execFileSync("zola", ["--root", fixture, "build"], { stdio: "pipe" });
-    const html = readFileSync(join(fixture, "public/writing/toc-fixture/index.html"), "utf8");
+    const articlePath = join(fixture, "public/writing/toc-fixture/index.html");
+    assert.doesNotMatch(readFileSync(articlePath, "utf8"), /reading-toc/);
+
+    appendFileSync(join(fixture, "zola.toml"), "\n[extra]\nsidebar_toc = true\n");
+    execFileSync("zola", ["--root", fixture, "build", "--force"], { stdio: "pipe" });
+    const html = readFileSync(articlePath, "utf8");
     const nav = html.match(/<nav class="reading-toc"[\s\S]*?<\/nav>/)[0];
     assert.equal((nav.match(/class="reading-toc__link"/g) || []).length, 5);
     assert.match(nav, /First &amp; second/);
