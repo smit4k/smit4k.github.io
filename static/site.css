@@ -239,10 +239,6 @@ p {
 
 a {
     color: var(--color-link);
-}
-
-a,
-.post-list-title {
     text-decoration: underline;
     text-decoration-color: var(--color-link-underline);
     text-decoration-thickness: 1px;
@@ -250,8 +246,7 @@ a,
     transition: color 180ms ease, text-decoration-color 180ms ease;
 }
 
-a:is(:hover, :focus-visible),
-.post-list a:is(:hover, :focus-visible) .post-list-title {
+a:is(:hover, :focus-visible) {
     color: var(--color-strong);
     text-decoration-color: var(--color-strong);
 }
@@ -913,8 +908,6 @@ ol+hr {
 .post-list a:hover,
 .post-list a:focus-visible {
     background-color: var(--color-inline-code-bg);
-    color: var(--color-strong);
-    text-decoration: none;
 }
 
 .post-list a:focus-visible {
