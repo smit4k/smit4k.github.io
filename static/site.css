@@ -312,6 +312,7 @@ strong {
     gap: 0.75rem;
     align-items: baseline;
     margin-top: 0;
+    font-size: 0.875rem;
 }
 
 .home-section-title {
@@ -352,6 +353,12 @@ strong {
 
 #home-now {
     padding-inline: var(--home-writing-inset);
+}
+
+@media (scripting: enabled) {
+    .home-panels:not(.home-panels-ready) #home-now {
+        display: none;
+    }
 }
 
 .home-panels-ready {
