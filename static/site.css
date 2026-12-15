@@ -901,6 +901,10 @@ ol+hr {
     margin-top: 0;
 }
 
+.post-list > li + li {
+    border-block-start: 1px solid color-mix(in srgb, var(--color-border) 65%, transparent);
+}
+
 .post-list a {
     display: grid;
     grid-template-columns: minmax(0, 1fr) max-content;
