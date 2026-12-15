@@ -903,6 +903,12 @@ ol+hr {
 
 .post-list > li + li {
     border-block-start: 1px solid color-mix(in srgb, var(--color-border) 65%, transparent);
+    transition: border-color 140ms ease;
+}
+
+.post-list > li + li:has(> a:is(:hover, :focus-visible)),
+.post-list > li:has(> a:is(:hover, :focus-visible)) + li {
+    border-block-start-color: transparent;
 }
 
 .post-list a {
