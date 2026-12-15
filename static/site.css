@@ -152,23 +152,10 @@ body {
     margin-top: 0;
 }
 
-.home-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-}
-
 .home-header h5 {
     margin: 0;
     font-size: 1.125rem;
     font-weight: 600;
-}
-
-.home-flower {
-    font-size: 1.75rem;
-    line-height: 1;
-    filter: grayscale(1);
 }
 
 .home-ascii {
