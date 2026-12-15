@@ -32,7 +32,6 @@
     color-scheme: dark;
     --color-bg: #000;
     --color-text: #d0d0d0;
-    --color-link-underline: #666;
     --color-muted: #8f8f8f;
     --color-strong: #e0e0e0;
     --color-ascii-blossom: #ffa4cf;
@@ -77,7 +76,6 @@
         color-scheme: light;
         --color-bg: #fff;
         --color-text: #000;
-        --color-link-underline: #858585;
         --color-muted: #555;
         --color-strong: #000;
         --color-meta: #555;
@@ -251,9 +249,9 @@ a {
     color: inherit;
     font-weight: 500;
     text-decoration: underline;
-    text-decoration-color: var(--color-link-underline);
+    text-decoration-color: color-mix(in srgb, currentColor 22%, transparent);
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.16em;
+    text-underline-offset: 2.5px;
     transition: text-decoration-color 180ms ease;
 }
 
