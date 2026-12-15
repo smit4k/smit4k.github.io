@@ -245,7 +245,8 @@ p {
     font-size: 1rem;
 }
 
-a {
+a,
+.home-writing-toggle {
     color: inherit;
     font-weight: 500;
     text-decoration: underline;
@@ -255,11 +256,13 @@ a {
     transition: text-decoration-color 180ms ease;
 }
 
-a:is(:hover, :focus-visible) {
+a:is(:hover, :focus-visible),
+.home-writing-toggle:is(:hover, :focus-visible) {
     text-decoration-color: currentColor;
 }
 
-a:focus-visible {
+a:focus-visible,
+.home-writing-toggle:focus-visible {
     outline: 1px solid var(--color-focus);
     outline-offset: 2px;
 }
@@ -313,6 +316,16 @@ strong {
     align-items: baseline;
     margin-top: 0;
     font-size: 0.875rem;
+}
+
+.home-writing-toggle {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    cursor: pointer;
 }
 
 .home-section-title {
@@ -910,13 +923,16 @@ ol+hr {
     margin-top: 0;
 }
 
-.post-list > li + li {
+.post-list > li + li,
+.home-more-posts .post-list > li:first-child {
     border-block-start: 1px solid color-mix(in srgb, var(--color-border) 65%, transparent);
     transition: border-color 140ms ease;
 }
 
 .post-list > li + li:has(> a:is(:hover, :focus-visible)),
-.post-list > li:has(> a:is(:hover, :focus-visible)) + li {
+.post-list > li:has(> a:is(:hover, :focus-visible)) + li,
+.home-more-posts .post-list > li:first-child:has(> a:is(:hover, :focus-visible)),
+.post-list:has(> li:last-child > a:is(:hover, :focus-visible)) + .home-more-posts .post-list > li:first-child {
     border-block-start-color: transparent;
 }
 
@@ -951,6 +967,45 @@ ol+hr {
     color: var(--color-muted);
     font-size: 1.25rem;
     line-height: 1;
+}
+
+.home-more-posts:not([hidden]) {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.home-more-posts:not([inert]) {
+    grid-template-rows: 1fr;
+}
+
+.home-more-posts > div {
+    overflow: hidden;
+}
+
+.home-more-posts .post-list {
+    margin: 0;
+}
+
+.home-more-posts .post-list > li {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition: border-color 140ms ease,
+        opacity 180ms ease var(--reveal-delay, 0ms),
+        transform 200ms ease-out var(--reveal-delay, 0ms);
+}
+
+.home-more-posts:not([inert]) .post-list > li {
+    --reveal-delay: min(calc(var(--post-order) * 32ms), 128ms);
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-more-posts:not([hidden]),
+    .home-more-posts .post-list > li {
+        transition: none;
+    }
 }
 
 @media (max-width: 36rem) {

@@ -1,6 +1,17 @@
 {% extends "base.html" %}
+{% macro post_link(page) %}
+    <a href="{{ page.permalink | safe }}" aria-label="{{ page.title }}">
+        <div>
+            <span>{{ page.title }}</span>
+            <time datetime="{{ page.date }}">{{ page.date | date(format="%m.%d.%Y") }}</time>
+        </div>
+        <span class="post-list-arrow" aria-hidden="true">›</span>
+    </a>
+{% endmacro post_link %}
 {% block container_class %} container-home{% endblock container_class %}
 {% block content %}
+    {% set writing = get_section(path="writing/_index.md") %}
+    {% set latest_count = 3 %}
     <main>
         <header class="home-header">
             <h5>Smit Patil</h5>
@@ -18,26 +29,31 @@
                 <button id="home-now-tab" type="button" aria-pressed="false" aria-controls="home-now" hidden>Now</button>
             </h2>
             <p id="home-writing-links">
-                <a href="{{ get_url(path='@/writing/_index.md') }}">view all</a>
+                <a id="home-writing-archive" href="{{ get_url(path='@/writing/_index.md') }}">view all</a>
+                {% if writing.pages | length > latest_count %}
+                <button id="home-writing-toggle" class="home-writing-toggle" type="button" aria-expanded="false" aria-controls="home-more-posts" hidden>view all</button>
+                {% endif %}
                 <a href="{{ get_url(path='rss.xml') }}">rss</a>
             </p>
         </div>
         <div class="home-panels">
         <div id="home-writing" aria-label="Writing">
-        {% set writing = get_section(path="writing/_index.md") %}
         <ul class="post-list">
-            {% for page in writing.pages | slice(end=3) %}
-            <li>
-                <a href="{{ page.permalink | safe }}" aria-labelledby="home-post-title-{{ loop.index }}">
-                    <div>
-                        <span id="home-post-title-{{ loop.index }}">{{ page.title }}</span>
-                        <time datetime="{{ page.date }}">{{ page.date | date(format="%m.%d.%Y") }}</time>
-                    </div>
-                    <span class="post-list-arrow" aria-hidden="true">›</span>
-                </a>
-            </li>
+            {% for page in writing.pages | slice(end=latest_count) %}
+            <li>{{ self::post_link(page=page) }}</li>
             {% endfor %}
         </ul>
+        {% if writing.pages | length > latest_count %}
+        <div id="home-more-posts" class="home-more-posts" hidden inert aria-hidden="true">
+            <div>
+                <ul class="post-list">
+                    {% for page in writing.pages | slice(start=latest_count) %}
+                    <li style="--post-order: {{ loop.index0 }}">{{ self::post_link(page=page) }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endif %}
         </div>
         <div id="home-now" aria-label="Now">
             <noscript><h2>Now</h2></noscript>

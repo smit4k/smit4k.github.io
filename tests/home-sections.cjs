@@ -59,5 +59,35 @@ assert.equal(nowHelp.classList.has("dismissed"), false);
 document.keydown({ key: "Escape" });
 nowHelp.focusin();
 assert.equal(nowHelp.classList.has("dismissed"), false);
+
+const writingToggle = {
+    hidden: true,
+    setAttribute(name, value) { this[name] = value; },
+    addEventListener(name, callback) { this[name] = callback; },
+};
+const morePosts = {
+    hidden: true,
+    inert: true,
+    hasAttribute(name) { return this[name]; },
+    setAttribute(name, value) { this[name] = value; },
+    toggleAttribute(name, value) { this[name] = value; },
+};
+const archive = { hidden: false };
+elements["#home-writing-toggle"] = writingToggle;
+elements["#home-more-posts"] = morePosts;
+elements["#home-writing-archive"] = archive;
+runInNewContext(script, { document });
+assert.equal(writingToggle.hidden, false);
+assert.equal(morePosts.hidden, false);
+assert.equal(morePosts.inert, true);
+assert.equal(archive.hidden, true);
+for (const expanded of [true, false, true, false]) {
+    writingToggle.click();
+    assert.equal(writingToggle["aria-expanded"], String(expanded));
+    assert.equal(writingToggle.textContent, expanded ? "show less" : "view all");
+    assert.equal(morePosts.inert, !expanded);
+    assert.equal(morePosts["aria-hidden"], String(!expanded));
+}
+
 runInNewContext(script, { document: { querySelector: () => null } });
 console.log("Homepage section checks passed.");
