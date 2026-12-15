@@ -171,7 +171,7 @@ body {
     background: transparent;
     overflow: visible;
     font-variant-ligatures: none;
-    font-size: 0.5rem;
+    font-size: 0.125rem;
     line-height: 1;
     color: var(--color-strong);
     user-select: none;
