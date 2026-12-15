@@ -1,9 +1,11 @@
 {% extends "base.html" %}
 {% block container_class %} container-home{% endblock container_class %}
 {% block content %}
-<div class="home-view">
-    {% include "partials/home-ascii.html" %}
-    <div class="home-content">
+    <main>
+        <header class="home-header">
+            <h5>Smit Patil</h5>
+            {% include "partials/home-ascii.html" %}
+        </header>
         <p>
             I'm Smit, a university student from Michigan. I enjoy coding in Rust, listening to music, and drinking tea. You can find my projects on <a href="https://github.com/smit4k/">Github</a> and <a href="https://tangled.org/smitp.cc">Tangled.</a>
             <br>
@@ -62,8 +64,7 @@
             </p>
             <p>© Smit Patil 2026</p>
         </footer>
-    </div>
-</div>
-<script type="module" src="{{ get_url(path='ascii-hover.js', cachebust=true) }}"></script>
-<script type="module" src="{{ get_url(path='home-sections.js', cachebust=true) }}"></script>
+    </main>
+    <script type="module" src="{{ get_url(path='ascii-hover.js', cachebust=true) }}"></script>
+    <script type="module" src="{{ get_url(path='home-sections.js', cachebust=true) }}"></script>
 {% endblock content %}
