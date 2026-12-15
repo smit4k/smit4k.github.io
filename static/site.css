@@ -498,10 +498,6 @@ strong {
     opacity: 0.45;
 }
 
-.container-writing a {
-    text-decoration: none;
-}
-
 .all-posts-header {
     text-align: left;
 }
@@ -518,6 +514,7 @@ strong {
 
 .all-posts-header a {
     font-size: inherit;
+    text-decoration: none;
 }
 
 .all-post-list {
