@@ -171,6 +171,70 @@ body {
     filter: grayscale(1);
 }
 
+.home-music {
+    display: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .home-music-text {
+        position: absolute;
+        clip-path: inset(50%);
+        user-select: none;
+    }
+
+    .home-music,
+    .home-music > span {
+        display: inline-block;
+    }
+
+    .home-music {
+        position: relative;
+        white-space: nowrap;
+    }
+
+    .home-music:hover > span {
+        animation: home-music-dance 380ms ease-in-out calc(var(--music-beat, 0) * 25ms);
+    }
+
+    .home-music::before,
+    .home-music::after {
+        position: absolute;
+        top: 0;
+        left: 20%;
+        color: var(--color-muted);
+        font-size: 0.7em;
+        opacity: 0;
+        pointer-events: none;
+        content: "♪";
+        --note-drift: -5px;
+    }
+
+    .home-music::after {
+        left: 75%;
+        content: "♫";
+        --note-drift: 5px;
+    }
+
+    .home-music:hover::before,
+    .home-music:hover::after {
+        animation: home-music-note 480ms ease-out;
+    }
+
+    .home-music:hover::after {
+        animation-delay: 70ms;
+    }
+
+    @keyframes home-music-dance {
+        30% { transform: translate(-0.5px, -2.5px) rotate(-5deg); }
+        65% { transform: translate(0.7px, 0.7px) rotate(4deg); }
+    }
+
+    @keyframes home-music-note {
+        25% { opacity: 0.65; }
+        to { transform: translate(var(--note-drift), -14px); }
+    }
+}
+
 .home-ascii {
     margin: 0;
     padding: 0;
