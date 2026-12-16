@@ -4,9 +4,10 @@ set -eu
 repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 fixture=$(mktemp -d)
 trap 'rm -rf "$fixture"' EXIT HUP INT TERM
-mkdir -p "$fixture/content/writing" "$fixture/templates"
+mkdir -p "$fixture/content/writing" "$fixture/templates" "$fixture/static"
 cp -R "$repo/templates/macros" "$fixture/templates/"
 cp "$repo/templates/writing-page.html" "$repo/templates/writing.html" "$fixture/templates/"
+cp "$repo/static/post-list-glide.js" "$fixture/static/"
 cp "$repo/content/writing/_index.md" "$fixture/content/writing/"
 printf 'base_url = "https://example.com"\n' > "$fixture/zola.toml"
 printf '{%% block content %%}{%% endblock content %%}\n' > "$fixture/templates/base.html"
