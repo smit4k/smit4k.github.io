@@ -147,6 +147,7 @@ body {
 
 .container-home {
   width: min(100%, 32rem);
+  transform: translateY(0);
 }
 
 .container > :first-child {
