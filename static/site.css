@@ -663,7 +663,26 @@ strong {
 }
 
 .post-pagination a {
+  color: var(--color-muted);
   text-decoration: none;
+}
+
+.post-pagination a:is(:hover, :focus-visible) {
+  color: var(--color-strong);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .post-pagination a {
+    transition: color 180ms ease, transform 180ms ease;
+  }
+
+  .post-pagination a[rel="prev"]:is(:hover, :focus-visible) {
+    transform: translateX(-3px);
+  }
+
+  .post-pagination a[rel="next"]:is(:hover, :focus-visible) {
+    transform: translateX(3px);
+  }
 }
 
 .post-pagination span {
