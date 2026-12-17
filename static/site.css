@@ -611,11 +611,19 @@ strong {
   border-radius: var(--radius-standard);
   background: var(--color-selection-bg);
   color: var(--color-selection-text);
+  opacity: 0;
   visibility: hidden;
 }
 
 .now-help:not(.dismissed):is(:hover, :focus-within) [role="tooltip"] {
+  opacity: 1;
   visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .now-help [role="tooltip"] {
+    transition: opacity 150ms ease, visibility 150ms;
+  }
 }
 
 .breadcrumbs {
