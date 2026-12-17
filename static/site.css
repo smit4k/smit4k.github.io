@@ -67,7 +67,7 @@
   --color-important-border: #71538f;
   --color-important-bg: #140d1c;
   --color-important-title: #dec4f5;
-  --color-selection-bg: #777;
+  --color-selection-bg: #fff;
   --color-selection-text: #000;
 }
 
@@ -109,8 +109,8 @@
     --color-important-border: #ad91c7;
     --color-important-bg: #faf5ff;
     --color-important-title: #69418c;
-    --color-selection-bg: #bbb;
-    --color-selection-text: #000;
+    --color-selection-bg: #000;
+    --color-selection-text: #fff;
   }
 }
 
