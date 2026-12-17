@@ -19,7 +19,22 @@ elements["#home-writing"].parentElement = {
         add(name) { classes.add(name); },
         toggle(name, enabled) { enabled ? classes.add(name) : classes.delete(name); },
     },
+    getBoundingClientRect() { return { left: 100, top: 200, right: 300 }; },
 };
+const nowHelp = elements["#home-now-help"];
+const tooltip = {
+    offsetWidth: 80,
+    offsetHeight: 30,
+    style: {},
+    removeAttribute(name) {
+        if (name === "style") this.style = {};
+    },
+};
+const abbreviation = {
+    addEventListener(name, callback) { this[name] = callback; },
+};
+nowHelp.querySelector = (selector) => selector === '[role="tooltip"]' ? tooltip : abbreviation;
+nowHelp.getBoundingClientRect = () => ({ left: 10, top: 20 });
 const script = readFileSync(`${__dirname}/../static/home-sections.js`, "utf8");
 const document = {
     querySelector: (selector) => elements[selector],
@@ -47,9 +62,12 @@ for (const showNow of [true, true, false, false, true, false]) {
     assert.equal(now["aria-hidden"], String(!showNow));
     assert.equal(elements["#home-writing-links"].hidden, showNow);
 }
-const nowHelp = elements["#home-now-help"];
 nowHelp.classList = new Set();
 nowHelp.classList.remove = nowHelp.classList.delete;
+abbreviation.pointermove({ clientX: 350, clientY: 210 });
+assert.equal(tooltip.style.left, "210px");
+assert.equal(tooltip.style.top, "180px");
+assert.equal(tooltip.style.bottom, "auto");
 document.keydown({ key: "Enter" });
 assert.equal(nowHelp.classList.has("dismissed"), false);
 document.keydown({ key: "Escape" });
@@ -59,6 +77,7 @@ assert.equal(nowHelp.classList.has("dismissed"), false);
 document.keydown({ key: "Escape" });
 nowHelp.focusin();
 assert.equal(nowHelp.classList.has("dismissed"), false);
+assert.deepEqual(tooltip.style, {});
 
 const writingToggle = {
     hidden: true,
