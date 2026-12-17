@@ -21,8 +21,8 @@
 }
 
 @font-face {
-  font-family: "Geist Mono";
-  src: url("/geist-mono-v6-latin-regular.woff2") format("woff2");
+  font-family: "Lilex";
+  src: url("/Lilex-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -896,7 +896,7 @@ strong {
 pre,
 code {
   font-family:
-    "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Lilex", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
 }
 
