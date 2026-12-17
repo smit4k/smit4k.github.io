@@ -19,35 +19,27 @@ jobs:
     timeout-minutes: 10
     outputs:
       skyshot_revision: ${{ steps.resolve.outputs.skyshot_revision }}
-      openbanner_revision: ${{ steps.resolve.outputs.openbanner_revision }}
     steps:
       - id: resolve
         shell: bash
         run: |
           skyshot_revision=$(git ls-remote --exit-code https://github.com/smit4k/skyshot.git refs/heads/main | cut -f1)
-          openbanner_revision=$(git ls-remote --exit-code https://github.com/smit4k/openbanner.git refs/heads/main | cut -f1)
           if [[ ! "$skyshot_revision" =~ ^[0-9a-f]{40}$ ]]; then
             echo 'Could not resolve the Skyshot main branch' >&2
             exit 1
           fi
-          if [[ ! "$openbanner_revision" =~ ^[0-9a-f]{40}$ ]]; then
-            echo 'Could not resolve the OpenBanner main branch' >&2
-            exit 1
-          fi
           if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
             published_skyshot=$(curl --fail --silent --max-time 15 https://smitp.cc/skyshot/version.txt || true)
-            published_openbanner=$(curl --fail --silent --max-time 15 https://smitp.cc/openbanner/version.txt || true)
-            if [[ "$skyshot_revision" == "$published_skyshot" && "$openbanner_revision" == "$published_openbanner" ]]; then
-              echo "Skyshot $skyshot_revision and OpenBanner $openbanner_revision are already live"
+            if [[ "$skyshot_revision" == "$published_skyshot" ]]; then
+              echo "Skyshot $skyshot_revision is already live"
               exit 0
             fi
           fi
           echo "skyshot_revision=$skyshot_revision" >> "$GITHUB_OUTPUT"
-          echo "openbanner_revision=$openbanner_revision" >> "$GITHUB_OUTPUT"
 
   build:
     needs: resolve-apps
-    if: needs.resolve-apps.outputs.skyshot_revision != '' || needs.resolve-apps.outputs.openbanner_revision != ''
+    if: needs.resolve-apps.outputs.skyshot_revision != ''
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -60,12 +52,6 @@ jobs:
           repository: smit4k/skyshot
           ref: ${{ needs.resolve-apps.outputs.skyshot_revision }}
           path: .skyshot-source
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: smit4k/openbanner
-          ref: ${{ needs.resolve-apps.outputs.openbanner_revision }}
-          path: .openbanner-source
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -107,23 +93,8 @@ jobs:
         run: |
           cp -R .skyshot-source/dist static/skyshot
           printf '%s\n' "$SKYSHOT_REVISION" > static/skyshot/version.txt
-      - name: Build OpenBanner WebAssembly
-        run: wasm-pack build crates/openbanner-wasm --target web --out-dir pkg
-        working-directory: .openbanner-source
-      - name: Build OpenBanner web app
-        run: |
-          npm ci
-          npm run build
-        working-directory: .openbanner-source/web
-      - name: Stage OpenBanner
-        env:
-          OPENBANNER_REVISION: ${{ needs.resolve-apps.outputs.openbanner_revision }}
-        run: |
-          cp -R .openbanner-source/web/dist static/openbanner
-          printf '%s\n' "$OPENBANNER_REVISION" > static/openbanner/version.txt
       - run: zola build
       - run: node tests/skyshot.mjs
-      - run: node tests/openbanner.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
