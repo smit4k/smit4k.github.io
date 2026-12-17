@@ -30,6 +30,9 @@
 
 :root {
   color-scheme: dark;
+  --radius-inline: 0.2em;
+  --radius-small: 0.25rem;
+  --radius-standard: 0.375rem;
   --color-bg: #000;
   --color-text: #d0d0d0;
   --color-muted: #8f8f8f;
@@ -361,7 +364,7 @@ a:focus-visible,
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-standard);
   background: color-mix(in srgb, currentColor 3.5%, transparent);
   opacity: 0;
   pointer-events: none;
@@ -605,7 +608,7 @@ strong {
   z-index: 1;
   width: min(22rem, calc(100vw - 2rem));
   padding: 0.6rem 0.8rem;
-  border-radius: 0.375rem;
+  border-radius: var(--radius-standard);
   background: var(--color-selection-bg);
   color: var(--color-selection-text);
   visibility: hidden;
@@ -817,7 +820,7 @@ strong {
 .reading-toc__link {
   display: block;
   padding: 0.4rem 0.35rem;
-  border-radius: 0.375rem;
+  border-radius: var(--radius-standard);
   transition:
     text-decoration-color 180ms ease,
     background 160ms ease,
@@ -905,7 +908,7 @@ pre {
   padding: 0.5rem;
   overflow-x: auto;
   border: 1px solid var(--color-border);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-standard);
   background: var(--color-code-bg);
 }
 
@@ -925,7 +928,7 @@ pre {
   right: 0.5rem;
   padding: 0.15rem 0.45rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.25rem;
+  border-radius: var(--radius-small);
   background: var(--color-button-bg);
   color: var(--color-meta);
   font: inherit;
@@ -952,7 +955,7 @@ pre {
 
 code:not(pre code) {
   padding: 0.1em 0.3em;
-  border-radius: 0.2em;
+  border-radius: var(--radius-inline);
   background: var(--color-inline-code-bg);
   color: var(--color-strong);
 }
@@ -980,7 +983,7 @@ th {
   margin: 1.75rem 0;
   padding: 0.85rem 1rem 0.95rem;
   border: 1px solid var(--color-callout-border);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-standard);
   background: var(--color-callout-bg);
 }
 
@@ -1036,7 +1039,7 @@ img {
   max-width: 100%;
   height: auto;
   border: 1px solid var(--color-border);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-standard);
 }
 
 hr {
@@ -1093,7 +1096,7 @@ ol + hr {
   gap: 0.75rem;
   align-items: center;
   padding: 0.55rem var(--post-list-inset);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-standard);
   text-decoration: none;
   transition: background-color 140ms ease;
 }
