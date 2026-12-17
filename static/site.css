@@ -153,6 +153,28 @@ body {
   transform: translateY(0);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .container-home main > :not(.home-panels),
+  #home-writing > .post-list > li {
+    animation: home-entrance 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .container-home main > :nth-child(2) { animation-delay: 50ms; }
+  .container-home main > :nth-child(3) { animation-delay: 100ms; }
+  .container-home main > :nth-child(4) { animation-delay: 150ms; }
+  .container-home main > :nth-child(5) { animation-delay: 200ms; }
+  #home-writing > .post-list > li:nth-child(1) { animation-delay: 250ms; }
+  #home-writing > .post-list > li:nth-child(2) { animation-delay: 300ms; }
+  #home-writing > .post-list > li:nth-child(3) { animation-delay: 350ms; }
+
+  @keyframes home-entrance {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+}
+
 .container > :first-child {
   margin-top: 0;
 }
