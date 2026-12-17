@@ -919,28 +919,29 @@ pre {
 
 .code-block pre {
   margin: 0;
-  padding: 1rem 3.75rem 1rem 1rem;
+  padding: 1rem 5rem 1rem 1rem;
 }
 
 .code-copy-button {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
-  padding: 0.15rem 0.45rem;
-  border: 1px solid var(--color-border);
+  padding: 0.4rem 0.6rem;
+  border: 0;
   border-radius: var(--radius-small);
-  background: var(--color-button-bg);
+  background: var(--color-inline-code-bg);
   color: var(--color-meta);
-  font: inherit;
-  font-size: 0.85rem;
+  font-family: "Lilex", monospace;
+  font-size: 0.75rem;
   line-height: 1;
   cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .code-copy-button:hover,
 .code-copy-button:focus-visible {
-  border-color: var(--color-button-hover-border);
-  color: var(--color-button-hover);
+  background: var(--color-selection-bg);
+  color: var(--color-selection-text);
 }
 
 .code-copy-button:focus-visible {
@@ -949,7 +950,7 @@ pre {
 }
 
 .code-copy-button[data-copied="true"] {
-  border-color: var(--color-copied-border);
+  background: var(--color-inline-code-bg);
   color: var(--color-copied);
 }
 
