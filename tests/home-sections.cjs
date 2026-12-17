@@ -14,7 +14,20 @@ const elements = Object.fromEntries(
     ]),
 );
 const classes = new Set();
+const tooltip = {
+    offsetWidth: 100,
+    offsetHeight: 40,
+    style: {},
+    removeAttribute(name) { if (name === "style") this.style = {}; },
+};
+const helpTrigger = {
+    addEventListener(name, callback) { this[name] = callback; },
+};
+const nowHelp = elements["#home-now-help"];
+nowHelp.querySelector = (selector) => selector === "abbr" ? helpTrigger : tooltip;
+nowHelp.getBoundingClientRect = () => ({ left: 100, top: 200 });
 elements["#home-writing"].parentElement = {
+    getBoundingClientRect: () => ({ left: 50, right: 350, top: 80 }),
     classList: {
         add(name) { classes.add(name); },
         toggle(name, enabled) { enabled ? classes.add(name) : classes.delete(name); },
@@ -47,9 +60,11 @@ for (const showNow of [true, true, false, false, true, false]) {
     assert.equal(now["aria-hidden"], String(!showNow));
     assert.equal(elements["#home-writing-links"].hidden, showNow);
 }
-const nowHelp = elements["#home-now-help"];
 nowHelp.classList = new Set();
 nowHelp.classList.remove = nowHelp.classList.delete;
+helpTrigger.pointermove({ clientX: 340, clientY: 90 });
+assert.equal(tooltip.style.left, "150px");
+assert.equal(tooltip.style.top, "-120px");
 document.keydown({ key: "Enter" });
 assert.equal(nowHelp.classList.has("dismissed"), false);
 document.keydown({ key: "Escape" });
@@ -59,6 +74,7 @@ assert.equal(nowHelp.classList.has("dismissed"), false);
 document.keydown({ key: "Escape" });
 nowHelp.focusin();
 assert.equal(nowHelp.classList.has("dismissed"), false);
+assert.deepEqual(tooltip.style, {});
 
 const writingToggle = {
     hidden: true,
