@@ -1127,6 +1127,16 @@ ol + hr {
   line-height: 1;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .post-list-arrow {
+    transition: transform 180ms ease;
+  }
+
+  .post-list a:is(:hover, :focus-visible) .post-list-arrow {
+    transform: translateX(3px);
+  }
+}
+
 .home-more-posts:not([hidden]) {
   display: grid;
   grid-template-rows: 0fr;
