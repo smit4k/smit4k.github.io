@@ -44,9 +44,22 @@ if (writingTab) {
     }
 
     const nowHelp = document.querySelector("#home-now-help");
+    const tooltip = nowHelp.querySelector('[role="tooltip"]');
+    nowHelp.querySelector("abbr").addEventListener("pointermove", (event) => {
+        const helpRect = nowHelp.getBoundingClientRect();
+        const panelRect = panels.getBoundingClientRect();
+        const left = Math.max(panelRect.left, Math.min(event.clientX, panelRect.right - tooltip.offsetWidth));
+        const top = Math.max(panelRect.top, event.clientY - tooltip.offsetHeight);
+        tooltip.style.left = `${left - helpRect.left}px`;
+        tooltip.style.top = `${top - helpRect.top}px`;
+        tooltip.style.bottom = "auto";
+    });
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") nowHelp.classList.add("dismissed");
     });
     nowHelp.addEventListener("mouseenter", () => nowHelp.classList.remove("dismissed"));
-    nowHelp.addEventListener("focusin", () => nowHelp.classList.remove("dismissed"));
+    nowHelp.addEventListener("focusin", () => {
+        nowHelp.classList.remove("dismissed");
+        tooltip.removeAttribute("style");
+    });
 }
