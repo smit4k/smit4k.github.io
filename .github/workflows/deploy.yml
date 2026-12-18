@@ -92,6 +92,7 @@ jobs:
           SKYSHOT_REVISION: ${{ needs.resolve-apps.outputs.skyshot_revision }}
         run: |
           cp -R .skyshot-source/dist static/skyshot
+          printf '\n@media (prefers-color-scheme: dark) { html, body { background: #0f0f0f; } }\n' >> static/skyshot/style.css
           printf '%s\n' "$SKYSHOT_REVISION" > static/skyshot/version.txt
       - run: zola build
       - run: node tests/skyshot.mjs

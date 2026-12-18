@@ -6,6 +6,7 @@ const html = await readFile(new URL('index.html', site), 'utf8');
 assert.match(html, /<h1>Skyshot<\/h1>/);
 assert.match(html, /href="\.\/style\.css"/);
 assert.match(html, /src="\.\/app\.mjs"/);
+assert.match(await readFile(new URL('style.css', site), 'utf8'), /@media \(prefers-color-scheme: dark\) \{ html, body \{ background: #0f0f0f; \} \}/);
 
 const { fontNames } = await import(new URL('skyshot/shared.mjs', site));
 for (const path of [
